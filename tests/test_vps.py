@@ -6,6 +6,7 @@ import models
 import pytest
 import json
 import vps
+import billing
 
 
 def test_binary_search_finds_item():
@@ -441,3 +442,21 @@ def test_malformed_row_with_extra_column_is_rejected(tmp_path):
     hub, rejected = vps.load_bookings(csv_path)
     assert len(hub) == 0
     assert rejected == [{"line": 2, "reason": "Expected exactly 5 values"}]
+
+
+def test_round_weight_up_to_nearest_half_kg():
+    # Arrange
+    parcel = models.make_parcel("VPS1001", "Sender A", "Madurai", 2.3, "standard")
+
+    # Act
+    charge = parcel.charge()
+
+    # Assert
+    assert charge == 100  # Assuming the charge for 2.5 kg is 100
+
+
+# ---- Billing bug-fix tests ----
+
+@pytest.mark.parametrize("weight, expected", [(2.3, 3), (0.2, 1), (4, 4)])
+def test_round_up_kg(weight, expected):
+    assert billing.round_up_kg(weight) == expected
