@@ -470,3 +470,8 @@ def test_chargeable_weight_uses_higher_weight(actual, length, width, height, exp
 @pytest.mark.parametrize("text,expected", [("Rs 1,250",1250),(" 980 ",980)])
 def test_parse_amount(text, expected):
     assert billing.parse_amount(text) == expected
+
+
+@pytest.mark.parametrize("amount,expected", [(4999,0),(5000,5),(19999,5),(20000,10)])
+def test_discount_percent_includes_threshold_amounts(amount, expected):
+    assert billing.discount_percent(amount) == expected
