@@ -460,3 +460,8 @@ def test_round_weight_up_to_nearest_half_kg():
 @pytest.mark.parametrize("weight, expected", [(2.3, 3), (0.2, 1), (4, 4)])
 def test_round_up_kg(weight, expected):
     assert billing.round_up_kg(weight) == expected
+
+
+@pytest.mark.parametrize("actual,length,width,height,expected", [(2,40,30,20,5),(7.2,10,10,10,8)])
+def test_chargeable_weight_uses_higher_weight(actual, length, width, height, expected):
+    assert billing.chargeable_weight(actual, length, width, height) == expected
