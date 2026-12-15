@@ -465,3 +465,8 @@ def test_round_up_kg(weight, expected):
 @pytest.mark.parametrize("actual,length,width,height,expected", [(2,40,30,20,5),(7.2,10,10,10,8)])
 def test_chargeable_weight_uses_higher_weight(actual, length, width, height, expected):
     assert billing.chargeable_weight(actual, length, width, height) == expected
+
+
+@pytest.mark.parametrize("text,expected", [("Rs 1,250",1250),(" 980 ",980)])
+def test_parse_amount(text, expected):
+    assert billing.parse_amount(text) == expected

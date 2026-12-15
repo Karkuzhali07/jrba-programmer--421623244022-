@@ -13,7 +13,7 @@ def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
     return round_up_kg(max(actual_kg, volumetric))
 def parse_amount(text):
     """Turn text such as 'Rs 1,250' or ' 980 ' into the whole number 1250 or 980."""
-    cleaned = text.replace("Rs", "").strip()
+    cleaned = text.replace("Rs", "").replace(",", "").strip()
     return int(cleaned)
 def discount_percent(monthly_amount):
     """10% from Rs 20,000; 5% from Rs 5,000; otherwise 0."""
