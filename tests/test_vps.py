@@ -475,3 +475,10 @@ def test_parse_amount(text, expected):
 @pytest.mark.parametrize("amount,expected", [(4999,0),(5000,5),(19999,5),(20000,10)])
 def test_discount_percent_includes_threshold_amounts(amount, expected):
     assert billing.discount_percent(amount) == expected
+
+
+def test_add_line_starts_a_new_list_when_no_lines_are_passed():
+    first = billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+    assert first == [{"description": "Parcel VPS1001", "amount": 100}]
+    assert second == [{"description": "Parcel VPS1002", "amount": 90}]
